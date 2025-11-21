@@ -1,0 +1,30 @@
+name: CI Pipeline
+on: # Trigger the workflow on what events
+  push: # Trigger on pushes to branches
+    branches: [main] # This is the single line format for specifying branches and i can be expanded to multiple branches if needed by adding more branch names in the array
+
+    # Way to do this in multi-line format
+    # branches:
+    #   - main
+    #   - dev
+  
+  #pull_request: # Trigger on pull requests to branches
+
+jobs: # Define the jobs to be run in the workflow
+  build: # This is the job name
+    runs-on: ubuntu-latest # The type of runner to run the job on 
+
+    steps: # Define the steps for the job
+      - name: Checkout code # Step name
+        uses: actions/checkout@v2 # Action to checkout the code
+
+      - name: Set up Bun # Step name
+        uses: oven-sh/setup-bun@v2 # Action to set up Bun (got this from the marketplace https://github.com/marketplace?query=bun&type=actions)
+        with:
+          bun-version: latest # Specify bun version
+
+      - name: Install dependencies # Step name
+        run: bun install # Command to install dependencies
+
+      - name: Run tests # Step name
+        run: bun run test # Command to run tests
